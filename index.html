@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf7ea">
+  <title>온라인 마케팅 용어 총정리 | 용어 백과사전</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2239;
+      --muted: #4e5266;
+      --paper: #fcf7ea;
+      --white: #fffefa;
+      --yellow: #ffda62;
+      --blue: #afc5fa;
+      --line: 2px solid var(--ink);
+      --shadow: 4px 4px 0 var(--ink);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 280px; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid #364ab0; outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip:focus { position: fixed; z-index: 5; top: 12px; left: 12px; width: auto; height: auto; margin: 0; padding: 10px; clip-path: none; background: var(--white); }
+    .header { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 900; letter-spacing: -.07em; white-space: nowrap; }
+    .brand-icon { display: inline-grid; place-items: center; width: 35px; height: 35px; border: var(--line); border-radius: 12px; background: var(--yellow); box-shadow: 2px 2px var(--ink); }
+    .brand-icon i { width: 16px; height: 12px; border: 2px solid var(--ink); border-radius: 67% 45% 67% 45%; transform: rotate(-22deg); position: relative; }
+    .brand-icon i::after { content: ""; width: 8px; height: 5px; border: 1.5px solid var(--ink); background: #72ad77; border-radius: 70% 10%; position: absolute; top: -6px; right: -4px; transform: rotate(-15deg); }
+    .header nav { display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 14px; }
+    .header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .guide-button { border: var(--line); border-radius: 10px; background: var(--white); padding: 9px 13px; box-shadow: 2px 2px var(--ink); white-space: nowrap; }
+    .guide-button:hover, .more:hover { background: var(--yellow); }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      min-height: 408px;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--blue);
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 32%;
+      z-index: -1;
+      background-image: radial-gradient(#52669c66 1.25px, transparent 1.5px);
+      background-size: 12px 12px;
+      mask-image: linear-gradient(90deg, transparent 2%, #000 48%);
+    }
+    .hero-copy { align-self: center; padding: 38px 0 43px 48px; position: relative; z-index: 1; }
+    .hero-label { display: inline-block; margin: 0 0 13px; padding: 6px 12px; border: var(--line); border-radius: 999px; background: #fff6cb; font-size: 14px; font-weight: 850; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(41px, 5.45vw, 74px); line-height: 1.06; font-weight: 1000; letter-spacing: -.09em; }
+    h1 span { display: block; white-space: nowrap; }
+    h1 .emphasis { color: #fff6d7; -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink), -1px 0 var(--ink), 0 -1px var(--ink); }
+    .intro { margin: 22px 0 20px; max-width: 430px; font-size: 16px; font-weight: 700; line-height: 1.75; letter-spacing: -.045em; word-break: keep-all; overflow-wrap: anywhere; }
+    .hero-link, .more {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: var(--line);
+      border-radius: 10px;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: 15px;
+    }
+    .hero-link:hover { background: #fff6cb; }
+    .hero-link:active, .guide-button:active, .more:active { transform: translate(2px, 2px); box-shadow: 1px 1px var(--ink); }
+    .hero-art { display: grid; place-items: center; position: relative; min-width: 0; }
+    .hero-art canvas { display: block; width: min(100%, 548px); height: auto; }
+    .dictionary { margin-top: 54px; padding-bottom: 50px; scroll-margin-top: 18px; }
+    .dictionary-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px 30px; }
+    h2 { font-size: clamp(27px, 3.4vw, 41px); line-height: 1.2; font-weight: 1000; letter-spacing: -.07em; }
+    .dictionary-heading p { margin-top: 8px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .searchbox { display: flex; align-items: center; gap: 12px; width: min(100%, 350px); min-height: 50px; border: var(--line); border-radius: 12px; background: var(--white); padding: 0 12px; box-shadow: 3px 3px var(--ink); }
+    .searchbox:focus-within { outline: 3px solid #364ab0; outline-offset: 4px; }
+    .search-icon { flex: none; width: 16px; height: 16px; border: 2px solid currentColor; border-radius: 50%; position: relative; margin: 0 3px 3px 2px; }
+    .search-icon::after { content: ""; position: absolute; height: 2px; width: 8px; background: currentColor; transform: rotate(45deg); bottom: -3px; right: -6px; }
+    .searchbox input { min-width: 0; width: 100%; border: 0; background: transparent; line-height: 1.2; padding: 12px 0; color: var(--ink); outline: none; font-weight: 700; }
+    .searchbox input::placeholder { color: #616577; }
+    .searchbox input::-webkit-search-cancel-button { appearance: none; }
+    .clear { flex: none; border: 0; border-radius: 50%; background: #eeeef5; width: 30px; height: 30px; padding: 0 0 2px; font-size: 21px; }
+    .filters { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter { min-height: 39px; border: 1.5px solid var(--ink); background: var(--white); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 800; }
+    .filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .filter:hover:not([aria-pressed="true"]) { background: #f8e5a0; }
+    .results-meta { margin: 21px 0 12px; color: var(--muted); font-size: 14px; font-weight: 750; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card { border: var(--line); border-radius: 17px; box-shadow: var(--shadow); background: var(--white); padding: 19px 20px 20px; min-width: 0; display: flex; flex-direction: column; scroll-margin-top: 24px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+    .card-icon { display: grid; place-items: center; width: 43px; height: 43px; border: var(--line); border-radius: 11px; background: var(--accent); font-size: 23px; }
+    .tag { padding: 5px 9px; border-radius: 999px; background: var(--tint); font-size: 12px; font-weight: 900; }
+    .card h3 { font-size: clamp(22px, 2.2vw, 29px); font-weight: 1000; letter-spacing: -.075em; line-height: 1.2; overflow-wrap: anywhere; }
+    .english { min-height: 18px; margin-top: 5px; font-size: 12px; color: var(--muted); font-weight: 750; overflow-wrap: anywhere; }
+    .definition { margin: 13px 0 17px; line-height: 1.72; font-size: 15px; word-break: keep-all; overflow-wrap: anywhere; }
+    .example, .formula { border-radius: 10px; padding: 10px 11px; line-height: 1.6; font-size: 14px; overflow-wrap: anywhere; }
+    .example { margin-top: auto; background: var(--tint); }
+    .worked-example { display: grid; gap: 8px; }
+    .worked-example > strong { font-size: 15px; }
+    .example-step { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px; }
+    .example-step strong { font-size: 12px; padding: 2px 6px; border-radius: 5px; background: #fffefa; margin: 0; }
+    .formula { margin-top: 8px; border: 1px solid #d9d7dd; }
+    .example strong, .formula strong { margin-right: 6px; font-weight: 950; }
+    .empty { margin-top: 12px; border: 2px dashed #7d8092; border-radius: 15px; padding: 30px 16px; text-align: center; line-height: 1.65; }
+    .empty button { display: inline-block; margin-top: 10px; background: transparent; border: 0; padding: 7px; text-decoration: underline; text-underline-offset: 4px; font-weight: 800; }
+    .more-row { text-align: center; margin-top: 25px; }
+    .more { background: var(--white); }
+    .fact-jump { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 850; text-decoration: underline; text-underline-offset: 4px; }
+    .fact-check { padding-bottom: 52px; scroll-margin-top: 18px; }
+    .fact-check > p { margin-top: 10px; max-width: 68ch; color: var(--muted); line-height: 1.65; word-break: keep-all; }
+    .fact-check .filters { margin-top: 16px; }
+    .fact-table-frame { border: var(--line); border-radius: 15px; overflow: hidden; background: var(--white); box-shadow: var(--shadow); }
+    .fact-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.65; }
+    .fact-table th, .fact-table td { padding: 12px 16px; border-bottom: 1px solid #e3ddcf; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+    .fact-table thead th { background: #fff2c5; border-bottom: var(--line); font-weight: 900; }
+    .fact-table tbody tr:last-of-type td { border-bottom: 0; }
+    .fact-table .fact-verdict { width: 126px; text-align: right; border-left: 1px solid #e3ddcf; }
+    .fact-details { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 6px 20px; }
+    .fact-claim { white-space: pre-line; }
+    .fact-term { display: block; font-weight: 900; margin-bottom: 3px; }
+    .fact-kind { margin-left: 8px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .fact-evidence { color: var(--muted); }
+    .fact-source { display: inline-block; margin-top: 4px; font-weight: 750; color: #293f85; text-decoration: underline; text-underline-offset: 3px; }
+    .fact-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; border-radius: 999px; padding: 2px 8px; white-space: nowrap; font-weight: 850; }
+    .fact-badge::before { content: ""; width: 9px; height: 9px; flex: none; border-radius: 50%; background: currentColor; }
+    .fact-badge[data-verdict="true"] { color: #11643c; background: #e3f5e9; }
+    .fact-badge[data-verdict="partial"] { color: #765000; background: #fff1b8; }
+    .fact-badge[data-verdict="partial"]::before { background: #c68b00; }
+    .fact-badge[data-verdict="false"] { color: #9c2234; background: #fbe5e8; }
+    @media (max-width: 690px) {
+      .fact-details { grid-template-columns: minmax(0, 1fr); }
+      .fact-table th, .fact-table td { padding: 9px 10px; }
+      .fact-table .fact-verdict { width: 89px; padding-inline: 5px; }
+      .fact-badge { gap: 4px; padding-inline: 6px; font-size: 12px; }
+    }
+    footer { padding: 24px 0 30px; border-top: 1px solid #ded6c0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .footer-content { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; }
+    footer a { text-decoration: underline; text-underline-offset: 4px; font-weight: 800; }
+    dialog { width: min(510px, calc(100% - 36px)); max-height: calc(100% - 30px); overflow: auto; padding: 26px; border: 3px solid var(--ink); border-radius: 20px; color: var(--ink); background: var(--paper); box-shadow: 5px 5px var(--ink); }
+    dialog::backdrop { background: #24274488; }
+    .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .dialog-heading .clear { flex: none; }
+    .guide-intro { margin-top: 12px; line-height: 1.65; }
+    .guide-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
+    .guide-list button { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; padding: 9px 11px; border: var(--line); border-radius: 10px; background: var(--white); font-weight: 850; }
+    .guide-list button:hover { background: #fff0b4; }
+    .step { display: grid; place-items: center; width: 28px; height: 28px; flex: none; background: var(--yellow); border-radius: 50%; }
+    @media (max-width: 950px) {
+      .wrap { width: calc(100% - 60px); }
+      .hero { min-height: 350px; }
+      .hero-copy { padding-left: 30px; }
+      .grid { gap: 13px; }
+      .card { padding: 15px; }
+    }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 38px); }
+      .header { min-height: 65px; }
+      .header nav { gap: 12px; }
+      .hero { grid-template-columns: 1fr; border-radius: 19px; }
+      .hero-copy { padding: 27px 23px 2px; }
+      h1 { font-size: clamp(39px, 9vw, 58px); }
+      .hero-art canvas { width: min(100%, 375px); margin-top: -7px; }
+      .hero::before { inset: 32% 0 0; mask-image: linear-gradient(transparent, #000 48%); }
+      .dictionary { margin-top: 41px; }
+      .searchbox { width: 100%; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 470px) {
+      .header nav a { display: none; }
+      .guide-button { padding: 7px 9px; }
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .intro { margin: 15px 0 15px; }
+      .hero-label { font-size: 12px; margin-bottom: 10px; }
+      .hero-art canvas { max-width: 325px; }
+      .dictionary-heading { gap: 13px; }
+      .filters { margin-top: 18px; gap: 6px; }
+      .filter { padding-inline: 10px; }
+    }
+    @media (max-width: 330px) {
+      body { min-width: 0; }
+      .hero-copy { padding-inline: 14px; }
+      h1 { font-size: 33px; }
+      .brand { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip visually-hidden" href="#dictionary">용어 사전으로 건너뛰기</a>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="마케팅 백과 맨 위로"><span class="brand-icon" aria-hidden="true"><i></i></span>마케팅 백과</a>
+    <nav aria-label="주 메뉴">
+      <a href="#dictionary">용어 사전</a>
+      <button class="guide-button" type="button" id="open-guide">읽는 순서</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="hero-label">학교 축제 레몬에이드 가게</p>
+        <h1 id="title"><span>온라인 마케팅</span><span class="emphasis">용어 백과사전</span></h1>
+        <p class="intro">광고에 1만 원을 쓰면 몇 명이 누르고 몇 잔을 살까요? 레몬에이드 가게의 광고 성적표로 CPC, CTR, ROAS를 배워 봐요.</p>
+        <a class="hero-link" href="#dictionary">용어 찾아보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <canvas id="mascot" width="1080" height="760" role="img" aria-label="노란 레몬 캐릭터가 붉은 책을 펼쳐 읽고 있어요."></canvas>
+      </div>
+    </section>
+
+    <section class="dictionary" id="dictionary" aria-labelledby="dictionary-title" tabindex="-1">
+      <div class="dictionary-heading">
+        <div>
+          <h2 id="dictionary-title">실무에서 쓰는 마케팅 용어</h2>
+          <p>광고를 보고, 누르고, 사는 과정을 숫자로 읽어 봐요.</p>
+          <a class="fact-jump" href="#fact-check">팩트체크 표 보기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="searchbox" role="search" aria-label="용어 검색">
+          <span class="search-icon" aria-hidden="true"></span>
+          <label class="visually-hidden" for="search">용어 검색</label>
+          <input type="search" id="search" placeholder="검색어 예시: CPC, 클릭률" autocomplete="off">
+          <button class="clear" type="button" id="clear" aria-label="검색어 지우기" hidden>×</button>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="주제 고르기"></div>
+      <p class="results-meta" id="results-meta" role="status"></p>
+      <div class="grid" id="cards"></div>
+      <div class="empty" id="empty" hidden>
+        <p>찾는 말이 없어요. 검색어를 바꾸거나 모든 주제에서 찾아봐요.</p>
+        <button type="button" id="reset">검색과 주제 초기화</button>
+      </div>
+      <div class="more-row" id="more-row" hidden><button type="button" id="more" class="more">용어 더 보기 <span aria-hidden="true">↓</span></button></div>
+      <noscript><p>용어를 읽으려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+    <section class="fact-check" id="fact-check" aria-labelledby="fact-check-title" tabindex="-1">
+      <h2 id="fact-check-title">마케팅 용어 팩트체크</h2>
+      <p>용어 설명과 계산식을 출처와 대조했어요. 가상의 레몬에이드 가게 예시는 개념을 제대로 적용했는지, 계산이 맞는지 확인했어요.</p>
+      <p>🟢 사실 · 🟡 부분사실(조건이나 설명 보완 필요) · 🔴 거짓(정의나 수치와 모순)</p>
+      <div class="filters" id="fact-filters" role="group" aria-label="판정별로 보기"></div>
+      <p class="results-meta" id="fact-results" role="status"></p>
+      <div class="fact-table-frame">
+        <table class="fact-table" aria-labelledby="fact-check-title">
+          <thead><tr><th scope="col">주장과 검증 근거</th><th class="fact-verdict" scope="col">판정</th></tr></thead>
+          <tbody id="fact-rows"></tbody>
+        </table>
+      </div>
+      <noscript><p>팩트체크 표를 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-content">
+      <p>모든 가게 예시는 설명을 위해 만든 이야기예요.</p>
+      <a href="#top">맨 위로 <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-heading">
+      <h2 id="guide-title">처음이라면 이렇게</h2>
+      <form method="dialog"><button class="clear" type="submit" aria-label="읽는 순서 닫기">×</button></form>
+    </div>
+    <p class="guide-intro">광고를 몇 번 봤는지부터 광고비를 쓰고 얼마를 팔았는지까지 차례로 살펴봐요.</p>
+    <ol class="guide-list" id="guide-list"></ol>
+  </dialog>
+  <script id="glossary-data" type="application/json">[
+    ["basics","marketing","마케팅","Marketing","사람들이 무엇을 좋아하는지 알아보고, 그에 맞는 물건을 만들고 알려 주는 일이에요.","친구들이 덜 단 음료를 좋아해서 레몬에이드를 덜 달게 만들고 축제 소식판에 알려요.","홍보 장사",""],
+    ["basics","digital-marketing","온라인 마케팅","Digital Marketing","인터넷에서 물건이나 소식을 알리고 사람들이 관심을 갖게 하는 일이에요.","학교 축제 안내 페이지에 레몬에이드 사진과 가게 위치를 올려요.","디지털 마케팅 인터넷 마케팅",""],
+    ["basics","brand","브랜드","Brand","이름, 그림, 느낌처럼 사람들이 어떤 가게나 물건을 알아보게 해 주는 것들이에요.","친구들이 노란 레몬 그림만 봐도 ‘상큼이’ 가게를 떠올려요.","상표 이름",""],
+    ["basics","branding","브랜딩","Branding","사람들이 가게를 어떤 모습으로 기억할지 생각하고 그 모습을 꾸준히 보여 주는 일이에요.","가게 그림과 컵, 안내 글에 같은 노란색과 웃는 레몬을 써요.","브랜드 만들기",""],
+    ["basics","target-audience","타깃 고객","Target Audience","우리 물건이나 소식에 특히 관심을 가질 것 같아 먼저 떠올리는 사람들이에요.","뛰어놀고 나서 시원한 음료를 찾는 친구들을 떠올리며 안내 글을 써요.","타겟 목표 고객 대상",""],
+    ["basics","persona","페르소나","Persona","가게에 올 만한 손님들을 이해하려고, 조사한 내용을 바탕으로 그려 본 가상의 한 사람이에요.","‘운동이 끝난 뒤 줄이 짧은 음료 가게를 찾는 3학년 민지’를 떠올려요.","고객 모습 가상 고객",""],
+    ["basics","positioning","포지셔닝","Positioning","비슷한 가게들 가운데 우리 가게가 어떤 특징으로 기억되길 바라는지 정하는 일이에요.","‘우리 가게는 단맛이 적고 상큼한 레몬에이드 가게’라는 특징을 앞에 내세워요.","차별화 브랜드 위치",""],
+    ["basics","value-proposition","가치 제안","Value Proposition","손님이 우리 물건을 고르면 어떤 좋은 점이 있는지 알려 주는 말이에요.","‘많이 달지 않으면서 시원하게 마실 수 있어요’라고 소개해요.","고객 가치 구매 이유",""],
+    ["basics","campaign","캠페인","Campaign","한 가지 목표를 이루기 위해 여러 가지 홍보 활동을 묶어서 하는 일이에요.","축제 전 3일 동안 메뉴 사진, 지도, 예약 안내를 하루에 하나씩 올렸어요. 목표는 예약 20건이었는데 22건이 들어와 목표를 넘었어요. 다음 축제에도 친구들이 미리 볼 수 있게 사흘 전부터 소식을 알리기로 했어요.","홍보 활동 프로젝트",""],
+    ["basics","customer-journey","고객 여정","Customer Journey","사람이 가게를 처음 알게 된 뒤 구경하고, 사고, 다시 찾아올 때까지 겪는 일이에요.","친구가 아침에 사진을 보고 점심에 메뉴를 확인한 다음 축제에서 레몬에이드를 받았어요. 어떤 점이 불편했는지 물어보니 가게 앞 줄이 어디서 시작하는지 헷갈렸대요. 다음에는 메뉴 화면과 가게 앞에 줄 서는 곳을 알려 줘요.","구매 여정 고객 경험",""],
+    ["basics","funnel","마케팅 퍼널","Marketing Funnel","많은 사람이 처음 가게를 알지만, 그중 일부만 구경하거나 사는 모습을 단계별로 보여 주는 그림이에요.","친구 100명이 안내 글을 보고, 그중 30명이 메뉴를 열었고, 메뉴를 본 친구 중 10명이 예약했어요. 가장 많이 줄어든 곳은 안내 글에서 메뉴로 넘어가는 길이었어요. 안내 글에 ‘메뉴 보기’ 버튼이 잘 보이는지 먼저 살펴봐요.","깔때기 구매 단계 전환 퍼널",""],
+    ["basics","channel","마케팅 채널","Marketing Channel","가게 소식이 사람들에게 닿는 길이에요.","학교 누리집과 축제 소식 메일에 같은 메뉴 사진을 올리고, 각 링크를 눌러 온 횟수를 따로 셌어요. 누리집에서 30번, 메일에서 10번 들어왔어요. 메뉴를 더 많이 열게 하려면 다음 소식도 누리집에 먼저 올려 봐요.","매체 유통 홍보 경로",""],
+    ["search","keyword","키워드","Keyword","사람들이 인터넷에서 찾을 때 적는 말이나, 그 검색을 예상해 골라 둔 말이에요.","친구들이 가게를 찾을 때 어떤 말을 쓰는지 물었더니 ‘학교 축제 레몬에이드 위치’가 자주 나왔어요. 그 말을 가게 안내 제목에 넣자, 친구들이 검색 결과에서 안내 글을 더 쉽게 찾아냈어요. 다음 제목에도 친구가 실제로 찾는 말을 넣어 봐요.","검색어 핵심어 검색 키워드",""],
+    ["search","search-intent","검색 의도","Search Intent","사람이 어떤 말을 검색할 때 알고 싶거나 하고 싶은 일이에요.","친구가 ‘축제 레몬에이드 위치’라고 검색했어요. 안내 글에 가격만 있어서 친구가 댓글로 가게 위치를 다시 물었어요. 다음에는 운동장 지도와 가게 자리를 안내 글 맨 위에 보여 줘요.","검색 목적 사용자 의도",""],
+    ["search","seo","검색 엔진 최적화(SEO)","Search Engine Optimization","검색 서비스와 사람이 페이지 내용을 잘 이해하고 찾을 수 있게 제목이나 글을 다듬는 일이에요.","제목이 ‘축제 소식’이던 글을 ‘학교 축제 레몬에이드 가게 위치와 메뉴’로 고치고, 글 안에 운동장 지도도 넣었어요. 다음 주에 친구들이 검색해서 메뉴를 찾은 횟수가 지난주보다 늘었어요. 어떤 정보를 찾는 페이지인지 제목만 보고도 알 수 있는지 다른 안내 글도 살펴봐요.","SEO 자연 검색 최적화 검색 상위",""],
+    ["search","sem","검색 엔진 마케팅(SEM)","Search Engine Marketing","검색으로 사람들에게 가게를 알리는 활동이에요. 광고 일을 할 때는 검색 광고를 뜻하기도 해요.","‘축제 음료’를 찾는 사람이 가게 안내를 볼 수 있도록 검색 글을 고치거나 검색 광고를 해요.","SEM 검색 마케팅",""],
+    ["search","serp","검색 결과 페이지(SERP)","Search Engine Results Page","검색어를 적고 나면 검색 결과를 모아서 보여 주는 화면이에요.","‘학교 축제 음료’를 검색하면 가게 안내와 축제 지도 링크가 화면에 나와요.","SERP 검색결과 검색 화면",""],
+    ["search","organic-search","자연 검색 결과","Organic Search Result","광고비 없이 검색 결과에 나오는 글이나 페이지예요. 검색한 말과 얼마나 잘 어울리는지 등을 보고 검색 서비스가 골라요.","친구가 ‘축제 레몬에이드’를 검색하고 광고 표시가 없는 학교 안내 글을 열어요.","오가닉 자연 유입 일반 검색",""],
+    ["search","paid-search","검색 광고","Paid Search","사람이 특정한 말을 검색할 때 검색 결과에 돈을 내고 보여 주는 광고예요.","축제 안내 앱에서 ‘축제 음료’를 검색할 때 레몬에이드 광고가 나오게 했어요. 그 광고를 누른 친구 12명 가운데 3명이 예약했어요. 예약을 늘리고 싶다면 다음에도 ‘축제 음료’처럼 메뉴와 잘 맞는 말을 먼저 써 봐요.","검색광고 키워드 광고 paid search",""],
+    ["search","crawling","크롤링","Crawling","검색 서비스의 프로그램이 여러 웹페이지를 돌아다니며 새 글이나 바뀐 글을 살펴보는 일이에요.","검색 프로그램이 학교 축제 페이지의 메뉴 링크를 따라가 새 메뉴 글을 읽어요.","크롤러 검색 로봇 웹 수집",""],
+    ["search","indexing","색인 등록","Indexing","검색 서비스가 읽어 본 페이지 정보를 정리하고 저장해, 나중에 검색 결과에 보여 줄 수 있게 하는 일이에요.","검색 서비스가 레몬에이드 가게 위치 글을 정리해 두면, 나중에 그 글을 검색으로 찾을 수 있어요.","색인 인덱싱 인덱스",""],
+    ["search","backlink","백링크","Backlink","다른 웹사이트에서 우리 웹페이지로 건너올 수 있게 걸어 둔 링크예요.","동네 어린이 신문 사이트가 우리 축제 가게 안내 페이지를 누를 수 있게 연결해요.","외부 링크 인바운드 링크",""],
+    ["search","meta-description","메타 설명","Meta Description","웹페이지에 어떤 내용이 있는지 한두 문장으로 써 둔 설명이에요. 검색 서비스가 결과 화면에 보여 주기도 해요.","‘운동장 앞 레몬에이드 가게의 메뉴와 여는 시간을 확인하세요’라고 적어요.","메타 디스크립션 검색 요약",""],
+    ["search","long-tail-keyword","롱테일 키워드","Long-tail Keyword","여럿이 자주 찾는 말보다 더 구체적이고, 하나씩 보면 찾는 횟수가 적은 검색어예요.","‘음료’보다 ‘학교 축제 덜 단 레몬에이드 위치’를 검색하는 친구가 적지만, 무엇을 원하는지는 더 분명해요.","롱테일 검색어 구체적 키워드",""],
+    ["content","content","콘텐츠","Content","인터넷에서 사람들이 읽거나 보거나 들을 수 있는 글, 사진, 영상 같은 것이에요.","레몬에이드 메뉴 사진과 만드는 영상은 모두 콘텐츠예요.","컨텐츠 글 사진 영상 미디어",""],
+    ["content","content-marketing","콘텐츠 마케팅","Content Marketing","사람들에게 도움이 되거나 재미있는 글이나 영상을 꾸준히 만들어 가게에 관심을 갖게 하는 일이에요.","축제를 구경하는 친구에게 도움이 되도록 그늘 있는 쉼터와 음료 가게 위치를 지도에 담아 올려요.","콘텐츠 홍보 컨텐츠 마케팅",""],
+    ["content","copywriting","카피라이팅","Copywriting","읽는 사람이 관심을 갖거나 다음 행동을 하도록 광고 문장을 쓰는 일이에요.","사진 아래에 ‘덜 달고 시원한 레몬에이드, 운동장 앞에서 만나요!’라고 써요.","카피 문구 문안 광고 글",""],
+    ["content","social-media-marketing","소셜 미디어 마케팅","Social Media Marketing","사람들이 사진이나 글을 함께 보는 서비스에서 소식을 전하고 이야기를 나누는 일이에요.","학교 축제 소식 계정에 메뉴를 올리고 가게 위치를 묻는 댓글에 답해요.","SNS 소셜 마케팅",""],
+    ["content","hashtag","해시태그","Hashtag","글에 붙이는 # 표시가 달린 이름표예요. 같은 이름표가 붙은 글을 모아 볼 수 있어요.","가게 사진에 ‘#학교축제음료’를 붙여 관련 사진을 쉽게 찾아보게 해요.","해쉬태그 샵 태그",""],
+    ["content","ugc","사용자 제작 콘텐츠(UGC)","User-generated Content","가게를 이용한 사람이 직접 만든 후기, 사진, 영상 같은 것이에요.","레몬에이드를 마신 친구가 자기 말로 맛을 소개하고 사진을 올려요.","UGC 유저 생성 콘텐츠 후기 사용자 콘텐츠",""],
+    ["content","influencer-marketing","인플루언서 마케팅","Influencer Marketing","인터넷에서 많은 사람이 관심을 갖고 지켜보는 사람과 함께 가게나 물건을 소개하는 일이에요.","평소 학교 소식을 재미있게 전하는 방송부 친구와 함께 레몬에이드 가게를 영상으로 소개해요.","크리에이터 협업 인플루언서",""],
+    ["content","viral-marketing","바이럴 마케팅","Viral Marketing","재미있거나 도움이 되는 소식을 본 사람들이 스스로 친구들에게 퍼뜨리도록 만드는 일이에요.","레몬 얼굴을 그린 재미있는 만화가 반 친구들의 공유로 다른 반에도 알려져요.","입소문 공유 확산",""],
+    ["content","editorial-calendar","콘텐츠 달력","Content Calendar","어떤 글이나 사진을 언제 올릴지 적어 둔 달력이에요.","월요일에는 메뉴 사진을, 목요일에는 가게 위치를 올리기로 미리 써 둬요.","콘텐츠 캘린더 게시 일정 편집 달력",""],
+    ["content","alt-text","대체 텍스트","Alternative Text","화면 읽기 도구를 쓰거나 사진을 볼 수 없는 사람이 사진의 중요한 내용을 알 수 있도록 적는 짧은 설명이에요.","메뉴 사진에 ‘얼음과 레몬 조각이 담긴 레몬에이드 한 잔’이라고 설명을 달아요.","alt 알트 이미지 설명 접근성",""],
+    ["retention","crm","고객 관계 관리(CRM)","Customer Relationship Management","손님과 나눈 이야기나 주문을 정리하고, 다음에도 잘 도와주는 일이에요.","지난번에 얼음을 빼 달라고 부탁한 손님에게 이번에도 같은지 확인해요.","CRM 고객관리 고객 관계",""],
+    ["retention","email-marketing","이메일 마케팅","Email Marketing","받고 싶다고 한 사람에게 이메일로 가게 소식이나 새 메뉴를 알려 주는 일이에요.","축제 소식을 받기로 한 사람에게 레몬에이드 가게가 여는 시간을 보내요.","메일 마케팅 이메일 뉴스레터",""],
+    ["retention","newsletter","뉴스레터","Newsletter","받기 신청한 사람에게 일정한 때마다 보내는 소식지예요.","축제를 준비하는 동안 매주 금요일에 새 메뉴나 축제 준비 소식을 이메일로 보내요.","정기 메일 소식지",""],
+    ["retention","segmentation","고객 나누기","Customer Segmentation","손님들을 관심이나 행동이 비슷한 무리로 나누는 일이에요.","레몬 맛을 좋아하는 손님과 딸기 맛을 좋아하는 손님에게 서로 다른 새 메뉴 소식을 보내요.","세그먼트 세분화 고객 분류",""],
+    ["retention","personalization","개인화","Personalization","사람마다 좋아하는 것에 맞춰 다른 내용이나 도움을 보여 주는 일이에요.","지난번에 고른 맛을 기억해 두었다가 그 맛의 새 메뉴를 먼저 보여 줘요.","개인 맞춤 추천 맞춤형",""],
+    ["retention","onboarding","온보딩","Onboarding","처음 온 사람이 무엇을 어떻게 하면 되는지 쉽게 알려 주는 일이에요.","처음 가게 페이지를 연 친구에게 메뉴를 고르고 주문하는 방법을 차례로 보여 줘요.","초기 안내 시작 가입 안내",""],
+    ["retention","repeat-purchase","재구매","Repeat Purchase","한 번 샀던 사람이 같은 가게에서 다시 사는 일이에요.","축제 첫날 레몬에이드를 샀던 친구가 둘째 날 또 한 잔 사요.","반복 구매 다시 구매",""],
+    ["retention","customer-retention","고객 유지","Customer Retention","전에 왔던 손님이 계속 가게를 이용하거나 다시 찾아오게 하는 일이에요.","친구들이 다음에도 오고 싶도록 음료 맛과 주문 경험을 꾸준히 좋게 만들어요.","리텐션 단골 유지",""],
+    ["retention","churn","고객 이탈","Customer Churn","계속 이용하던 사람이 어느 기간부터 가게나 서비스를 이용하지 않는 일이에요.","정기적으로 음료를 주문하던 친구가 다음 달부터 주문을 그만둬요.","이탈률 해지 고객 손실",""],
+    ["retention","loyalty-program","단골 혜택","Loyalty Program","자주 찾아오는 손님에게 고맙다는 뜻으로 보상을 주는 약속이에요.","한 잔 살 때마다 도장을 찍어 주고, 다섯 개를 모으면 한 잔을 선물해요.","로열티 프로그램 적립 포인트 스탬프",""],
+    ["retention","referral","추천 마케팅","Referral Marketing","가게에 와 본 손님이 다른 사람에게 우리 가게를 소개하도록 돕는 일이에요.","손님이 가게 위치를 친구에게 쉽게 알려 줄 수 있게 ‘가게 소개하기’ 버튼을 만들어요.","리퍼럴 친구 추천 소개",""],
+    ["retention","opt-in","받기 동의","Opt-in","사람이 광고나 소식을 받아 보겠다고 직접 선택하는 일이에요.","축제 소식 신청 화면에서 ‘이메일로 소식 받기’를 친구가 직접 선택해요.","옵트인 수신 동의 신청",""],
+    ["ads","paid-media","유료 광고","Paid Media","돈을 내고 우리 소식을 더 많은 사람에게 보여 주는 방법이에요.","학교 축제 앱에 돈을 내고 레몬에이드 광고를 올려요.","페이드 미디어 광고 집행",""],
+    ["ads","ad-campaign","광고 캠페인","Ad Campaign","같은 목표를 위해 여러 광고를 묶어 만든 계획이에요.","축제 날 레몬에이드 50잔을 팔려고 사진 광고와 영상 광고를 함께 올려요.","광고 캠페인 운영",""],
+    ["ads","ad-creative","광고 소재","Ad Creative","광고에서 사람들이 직접 보는 사진, 글, 영상이에요.","같은 문구를 붙인 두 광고에 레몬을 그린 그림과 실제 컵 사진을 각각 넣었어요. 똑같이 50번씩 보여 줬는데 사진 광고는 8번, 그림 광고는 3번 눌렸어요. 메뉴를 더 많이 보게 하는 게 목표라면 실제 컵 사진을 먼저 써 봐요.","크리에이티브 카피 이미지",""],
+    ["ads","display-ad","배너 광고","Display Advertising","웹페이지나 앱에서 그림이나 영상으로 보이는 광고예요.","축제 안내 화면 위에 노란 레몬 그림 광고가 있어요.","디스플레이 배너 DA",""],
+    ["ads","social-ad","소셜 광고","Social Media Advertising","사람들이 글이나 영상을 나누는 앱에 돈을 내고 올리는 광고예요.","축제 소식 앱에서 친구들이 사진 사이에 우리 레몬에이드 광고를 봐요.","SNS 광고 페이드 소셜",""],
+    ["ads","native-ad","네이티브 광고","Native Advertising","주변 글이나 사진과 모양이 비슷한 광고예요. 광고라는 표시를 보고 알아볼 수 있어요.","축제 간식 소식 사이에 우리 가게 글이 올라왔고 위에 ‘광고’라고 쓰여 있어요.","네이티브 광고 스폰서 콘텐츠",""],
+    ["ads","ad-targeting","타기팅","Targeting","광고를 어떤 사람들에게 보여 줄지 정하는 일이에요.","축제 안내 앱의 모든 화면에 광고를 보여 주는 대신, 축제 먹거리 안내를 구경하는 사람에게 보여 줬어요. 그곳에서 광고를 본 사람 20명 중 6명이 메뉴를 열었어요. 다음에는 축제 지도 같은 다른 화면에서 광고를 보여 줬을 때도 메뉴를 여는 비율을 세어 비교해 봐요.","타겟팅 표적 대상 잠재고객",""],
+    ["ads","remarketing","리타기팅","Retargeting / Remarketing","가게에 관심을 보인 사람에게 광고를 다시 보여 주는 방법이에요.","레몬에이드 메뉴를 봤지만 예약하지 않은 사람에게만 다음 날 예약 안내 광고를 다시 보여 줬어요. 광고를 본 사람 20명 중 3명이 이번에는 예약까지 끝냈어요. 다시 보여 준 덕분인지 더 알아보려고, 광고를 다시 보지 않은 사람들은 얼마나 예약했는지도 비교해요.","리타겟팅 리마케팅 재방문 재광고",""],
+    ["ads","ad-budget","광고 예산","Ad Budget","광고에 얼마까지 쓸지 미리 정해 둔 돈이에요.","축제 전까지 광고에 5,000원까지 쓰기로 정해요.","집행 비용 일예산 광고비",""],
+    ["ads","ad-bid","광고 입찰","Ad Bidding","광고를 보여 줄 기회를 얻으려고 얼마를 낼 수 있는지 정하는 일이에요.","우리 광고를 한 번 누를 때 최대 100원까지 낼 수 있다고 정해요.","비딩 경매 입찰가",""],
+    ["ads","cpc","클릭당 비용(CPC)","Cost Per Click","사람들이 광고를 한 번 누를 때마다 평균 얼마를 썼는지 알려 주는 숫자예요.","레몬 사진 광고 A에 10,000원을 썼더니 메뉴 링크가 100번 눌렸어요.\n10,000원 ÷ 100번 = 클릭 한 번에 100원.\n같은 돈을 쓴 광고 B는 200번 눌려 한 번에 50원이에요. 클릭을 모으는 데는 B가 더 적은 돈이 들었어요.","CPC 클릭 광고 단가","광고비 ÷ 클릭 수"],
+    ["ads","cpm","천 번 노출당 비용(CPM)","Cost Per Mille","광고가 화면에 1,000번 나타나는 데 드는 비용이에요.","광고 A가 화면에 2,000번 나타나는 데 10,000원을 썼어요.\n10,000원 ÷ 2,000번 × 1,000 = 1,000번에 5,000원.\n광고 B는 10,000원으로 2,500번 나타나 1,000번에 4,000원이에요. 같은 횟수만큼 보여 주는 데 B가 더 저렴했어요.","CPM 1000회 노출 비용","광고비 ÷ 노출 수 × 1,000"],
+    ["ads","cpa","행동당 비용(CPA)","Cost Per Action / Acquisition","우리가 바라던 행동이 한 번 일어나는 데 평균 얼마를 썼는지 나타내요.","목표를 ‘주문 완료’로 정했어요. 광고 A에 10,000원을 썼더니 주문이 10건 들어왔어요.\n10,000원 ÷ 주문 10건 = 주문 한 건에 1,000원.\n같은 10,000원을 쓴 광고 B는 주문 5건이라 한 건에 2,000원이에요. 주문을 모으려면 A가 더 적은 돈이 들었어요.","CPA 전환당 비용 고객 획득","광고비 ÷ 전환 수"],
+    ["data","impressions","노출","Impressions","광고가 화면에 나타난 횟수예요. 한 사람의 화면에 여러 번 나타나면 그 횟수만큼 세요.","가은이 화면에 광고가 아침, 점심, 저녁에 한 번씩 떴어요. 준호 화면에는 점심에 한 번 떴어요.\n가은이 화면 3번 + 준호 화면 1번 = 광고 노출 4회.\n같은 사람의 화면에 다시 떠도 보인 횟수에 더해요. 광고판이 화면에 나온 횟수를 세는 숫자예요.","임프레션 표시 횟수 조회 광고 노출",""],
+    ["data","reach","도달","Reach","광고가 화면에 나타난 사람 수예요. 같은 사람은 한 명으로 세요.","가은이 화면에 광고가 세 번 떴고, 준호 화면에는 한 번 떴어요.\n가은이 1명 + 준호 1명 = 도달 2명. 광고가 보인 횟수는 4회예요.\n가은이 화면에 광고가 한 번 더 떠도 도달은 2명이에요. 새로운 친구 화면에 뜨면 3명이 돼요.","리치 고유 사용자 순 사용자",""],
+    ["data","frequency","평균 노출 빈도","Frequency","광고가 같은 사람에게 평균 몇 번 나타났는지 보여 주는 숫자예요.","광고 A가 1,250명의 화면에 모두 2,000번 나타났어요.\n보인 횟수 2,000번 ÷ 서로 다른 사람 1,250명 = 한 사람에게 평균 1.6번.\n어떤 친구는 한 번, 어떤 친구는 여러 번 봤을 수 있어요. 이 숫자로 같은 사람에게 광고가 얼마나 자주 뜨는지 살펴봐요.","프리퀀시 노출빈도","노출 수 ÷ 도달한 사람 수"],
+    ["data","click","클릭","Click","사람이 광고나 링크를 누르는 행동이에요.","친구가 ‘메뉴 보기’ 링크를 누르면 클릭 1회예요.","눌러 보기 터치 탭",""],
+    ["data","ctr","클릭률(CTR)","Click-Through Rate","광고가 나온 횟수 중 몇 번이나 눌렸는지 알려 주는 비율이에요.","광고 A가 화면에 2,000번 떴고, 메뉴 링크는 100번 눌렸어요.\n100 ÷ 2,000 × 100% = 5%. 100번 보일 때마다 평균 5번 눌린 셈이에요.\n광고 B는 2,500번 보이고 200번 눌려 8%예요. 보인 횟수에 비해 B가 더 자주 눌렸어요.","CTR 클릭 비율 클릭율","클릭 수 ÷ 노출 수 × 100%"],
+    ["data","traffic","트래픽","Traffic","우리 페이지에 사람들이 얼마나 찾아오는지 말할 때 쓰는 말이에요.","아침보다 점심에 더 많은 친구가 메뉴 페이지를 찾아왔다면 트래픽이 늘어난 거예요.","트래픽 유입 웹 방문",""],
+    ["data","session","세션","Session","한 사람이 페이지에 와서 하는 여러 행동을 한 번의 방문으로 묶어 센 것이에요.","친구가 메뉴를 열고 이어서 지도도 보면, 그 행동들을 한 세션으로 묶어 셀 수 있어요.","세션 방문 방문수",""],
+    ["data","pageview","페이지 조회 수(PV)","Pageviews","웹페이지가 열린 횟수예요. 같은 사람이 같은 페이지를 다시 열면 또 세어요.","한 친구가 메뉴를 두 번 열면 메뉴 페이지 조회 수는 2회예요.","PV 페이지뷰 조회수",""],
+    ["data","unique-visitors","순방문자 수(UV)","Unique Visitors","정해 둔 기간에 방문한 사람을 가능한 한 한 번씩만 세는 숫자예요.","오늘 민서가 메뉴를 세 번 열고 준호가 한 번 열었다면 오늘 순방문자는 2명으로 셀 수 있어요.","UV 고유 사용자 사용자 수",""],
+    ["data","event","이벤트","Event","웹페이지에서 일어난 일을 분석 도구에 기록할 때 쓰는 말이에요.","메뉴에서 ‘지도 보기’ 버튼을 누를 때마다 도구에 ‘지도를 열었어요’라는 기록을 남겼어요. 토요일에 그 기록이 25번 모였어요. 지도를 자주 찾는다는 걸 알고 가게 위치를 메뉴의 더 잘 보이는 곳에 놓기로 했어요.","이벤트 로그 행동 기록 분석",""],
+    ["data","kpi","핵심 성과 지표(KPI)","Key Performance Indicator","목표에 얼마나 가까이 갔는지 보려고 골라 둔 중요한 숫자예요.","축제 전날까지 주문 30건을 받기로 했어요. 그래서 광고 성과를 볼 때 ‘끝난 주문 건수’를 가장 먼저 보기로 했어요.\n주문 24건이 들어왔으니 목표 30건까지 6건이 남았어요.\n클릭 수와 노출 수도 볼 수 있지만, 이 목표에 얼마나 가까운지는 주문 건수로 바로 알 수 있어요.","KPI 목표 수치 성과 지표",""],
+    ["data","utm","유입 표시(UTM 태그)","UTM Parameters","사람이 어떤 글이나 광고의 링크를 눌러 왔는지 알 수 있도록 링크 끝에 붙이는 꼬리표예요.","학교 누리집 링크에는 ‘누리집’, 축제 소식 메일 링크에는 ‘메일’이라는 꼬리표를 붙였어요. 분석 도구를 보니 누리집 링크로 30번, 메일 링크로 10번 찾아왔어요. 더 많은 방문을 모으려면 먼저 어느 곳에 소식을 올릴지 정할 때 이 숫자를 써요.","UTM 파라미터 태그 유입 추적",""],
+    ["data","attribution","기여도","Attribution","주문이 들어왔을 때 그 주문에 어떤 광고나 글이 도움이 됐는지 정한 방법으로 나누어 보는 일이에요.","민서가 사진 광고를 본 뒤 축제 소식 메일의 링크를 눌러 와 한 잔을 예약했어요. ‘예약 전에 마지막으로 누른 곳에 점수를 주자’고 정했다면 메일에 예약 1건이 기록돼요. 사진 광고도 예약 전에 봤으니, 첫 번째로 본 곳까지 세는 방법에서는 결과가 달라질 수 있어요.","어트리뷰션 기여 분석 기여 모델",""],
+    ["data","roas","광고비 대비 매출(ROAS)","Return on Ad Spend","광고에 쓴 돈과 그 광고 덕분에 물건을 팔아 받은 돈을 비교한 숫자예요. 팔아서 받은 돈을 매출이라고 해요.","광고 A에 10,000원을 썼어요. 광고를 보고 들어온 주문 10건에서 모두 30,000원어치를 팔았어요.\n광고로 판 돈 30,000원 ÷ 광고비 10,000원 × 100% = 300%. 쓴 광고비의 3배만큼 팔았어요.\n광고 B는 같은 비용으로 15,000원어치를 팔아 150%예요. 이익이 궁금하면 레몬과 컵에 쓴 재료비도 따로 살펴봐야 해요.","ROAS 로아스 광고 수익률 광고수익률","광고로 얻은 매출 ÷ 광고비 × 100%"],
+    ["data","roi","투자 수익률(ROI)","Return on Investment","가게에 쓴 돈 전체에 비해, 그 돈을 모두 빼고 남은 이익이 얼마나 되는지 알려 주는 숫자예요.","레몬에이드를 6,000원어치 팔았어요. 광고에 1,000원, 레몬과 컵에 3,000원을 썼어요.\n쓴 돈 4,000원을 빼면 이익은 2,000원이에요. 2,000원 ÷ 4,000원 × 100% = 50%.\n쓴 돈 100원마다 50원만큼 이익이 남은 셈이에요. 재료나 광고에 쓰는 돈이 바뀌면 이 숫자도 달라져요.","ROI 투자 대비 이익 수익률","(매출 − 전체 투자비) ÷ 전체 투자비 × 100%"],
+    ["conversion","landing-page","랜딩 페이지","Landing Page","광고나 링크를 누른 사람이 처음 도착하는 페이지예요.","광고를 눌렀을 때 축제 첫 화면 대신 가게 위치, 가격, 예약 버튼을 한 화면에서 볼 수 있게 했어요. 친구들이 여러 화면을 돌아다니지 않고 가격을 확인한 뒤 바로 예약했어요. 광고를 누르기 전에 기대한 정보를 도착한 화면에서 바로 찾을 수 있는지 확인해요.","랜딩 도착 페이지 LP",""],
+    ["conversion","cta","행동을 부탁하는 버튼·문구(CTA)","Call to Action","다음에 무엇을 하면 되는지 알려 주는 버튼이나 글이에요.","레몬에이드 메뉴 끝에 있던 ‘누르기’ 버튼을 ‘한 잔 예약하기’로 바꿨어요. 친구들은 버튼을 누르면 무슨 일이 일어나는지 미리 알 수 있었고, 전보다 더 많이 눌렀어요. 다른 버튼에도 ‘가게 위치 보기’처럼 누른 뒤 할 일을 적어 봐요.","CTA 콜투액션 행동 유도 클릭 버튼",""],
+    ["conversion","conversion","전환","Conversion","우리가 목표로 정한 행동을 사람이 해냈을 때 전환이 일어났다고 해요.","이번 광고의 목표를 ‘레몬에이드 주문 끝내기’로 정했어요. 100번 눌린 뒤 주문 10건이 들어왔어요.\n정해 둔 목표를 끝낸 주문 10건을 세면 전환은 10건이에요.\n메뉴만 본 친구는 클릭에 들어가요. 이번 예에서는 주문까지 끝냈을 때 전환으로 세어요.","컨버전 목표 행동 구매 예약 가입",""],
+    ["conversion","cvr","전환율(CVR)","Conversion Rate","바라던 행동이 얼마나 자주 일어났는지 알려 주는 비율이에요. 방문이나 클릭처럼 무엇을 기준으로 셌는지 함께 봐요.","광고 A의 메뉴 링크를 누른 100번 중 레몬에이드 주문을 끝낸 경우가 10건이었어요.\n주문 10건 ÷ 클릭 100번 × 100% = 10%. 여기서는 광고를 누른 횟수를 기준으로 삼아요.\n광고 B는 클릭 200번에 주문 5건이라 2.5%예요. 클릭한 뒤 주문으로 이어진 비율은 A가 더 높았어요.","CVR 전환비율 예약률 구매율","전환 수 ÷ 기준이 되는 횟수 × 100%"],
+    ["conversion","micro-conversion","작은 전환","Microconversion","예약이나 구매처럼 큰 목표를 이루기 전에 하는 작은 행동이에요.","예약하기 전에 메뉴를 저장하거나 가게 위치를 확인해요.","마이크로 전환 소전환",""],
+    ["conversion","lead","관심 고객(리드)","Lead","물건에 관심을 보여 나중에 손님이 될 수 있는 사람이에요.","아직 주문하지 않았지만 예약 알림을 받겠다고 신청한 친구가 있어요.","리드 잠재 고객 문의",""],
+    ["conversion","touchpoint","접점","Touchpoint","사람이 우리 가게를 만나거나 가게와 이야기를 나누는 곳이나 순간이에요.","사진 광고를 볼 때, 메뉴를 읽을 때, 주문 안내를 받을 때가 각각 다른 접점이에요.","고객 접점 터치포인트",""],
+    ["conversion","ab-test","A/B 테스트","A/B Testing","제비뽑기처럼 사람들을 우연히 두 모둠으로 나누고, 서로 다른 두 방법 중 무엇이 더 잘되는지 비교해요.","친구를 제비뽑기처럼 두 모둠으로 나눠, 같은 메뉴에 노란 예약 버튼과 파란 예약 버튼만 다르게 보여 줬어요. 각 100명 가운데 노란 버튼 쪽은 12명, 파란 버튼 쪽은 8명이 예약했어요. 이번에는 노란 쪽 예약이 더 많았으니, 다음에도 같은 결과가 나오는지 한 번 더 살펴봐요.","AB 테스트 분할 실험 비교 실험",""],
+    ["conversion","cro","전환율 개선(CRO)","Conversion Rate Optimization","사람들이 원하는 행동을 더 쉽게 할 수 있도록 페이지를 고쳐 보고 전환율이 달라지는지 보는 일이에요.","친구들이 메뉴 맨 아래의 예약 버튼을 찾기 어려워해서 가격 바로 밑으로 옮겼어요. 바꾸기 전에는 방문 100번에 예약이 4건, 바꾼 뒤에는 7건이었어요. 버튼을 쉽게 찾을 수 있는지 친구에게 직접 화면을 써 보게 해요.","CRO 최적화 개선 전환률",""],
+    ["conversion","cart-abandonment","장바구니 이탈","Cart Abandonment","장바구니에 물건을 담은 뒤 주문을 끝내지 않고 떠나는 일이에요.","친구 10명이 장바구니에 레몬에이드를 담았고, 6명만 예약을 끝냈어요. 예약을 끝내지 않은 친구들에게 물었더니 음료를 어디서 받는지 모르겠다는 답이 나왔어요. 장바구니 화면에 ‘운동장 앞 가게에서 받아요’라고 적어 봐요.","장바구니 포기 미구매 이탈",""],
+    ["conversion","social-proof","다른 사람의 경험(사회적 증거)","Social Proof","먼저 써 본 사람의 이야기나 행동을 보고 나도 고를지 판단하는 데 도움을 받는 일이에요.","‘상큼해서 또 마시고 싶어요’라는 실제 후기를 보고 다른 친구도 레몬에이드를 마셔 보기로 해요.","사회적 증거 후기 리뷰 평점 추천",""],
+    ["conversion","heatmap","행동 지도(히트맵)","Heatmap","페이지에서 사람들이 많이 누르거나 본 곳을 색으로 보여 주는 그림이에요.","친구들이 메뉴 화면의 어디를 눌렀는지 색으로 그려 봤어요. 큰 레몬 사진은 빨갛고, 그 아래 작은 예약 버튼은 옅었어요. 사진을 메뉴 보기 링크로 연결하거나 예약 버튼을 더 잘 보이게 옮겨 봐요.","히트맵 클릭맵 스크롤 지도",""],
+    ["ads","cac","고객 획득 비용(CAC)","Customer Acquisition Cost","처음 사는 손님을 한 명 더 맞이하는 데 평균 얼마를 썼는지 알려 주는 숫자예요. 광고에 쓴 돈과 새 손님을 모으는 데 쓴 다른 돈도 함께 세어요.","새 손님을 모으려고 광고에 3,000원, 안내 종이에 1,000원을 썼어요. 처음 온 손님 4명이 한 잔씩 샀어요.\n(3,000원 + 1,000원) ÷ 새 손님 4명 = 한 명에 1,000원.\n단골 한 명이 또 주문해도 새 손님은 여전히 4명이에요. CAC는 처음 구매한 사람을 기준으로 봐요.","CAC 고객 획득 비용 신규 고객 유치 비용","새 손님을 모으는 데 쓴 돈 ÷ 새로 산 손님 수"],
+    ["ads","cpl","리드당 비용(CPL)","Cost Per Lead","알림 신청처럼 관심을 보여 준 사람 한 명을 모으는 데 평균 얼마를 썼는지 알려 주는 숫자예요.","축제 전에 판매 알림 광고에 2,000원을 썼더니 10명이 알림을 신청했어요.\n2,000원 ÷ 신청한 사람 10명 = 한 명에 200원.\n가게 소식이 궁금해서 알림을 신청한 사람을 세었어요. 주문 건수도 궁금하다면 주문 완료를 따로 세어요.","CPL 리드당 비용 잠재 고객 비용 문의당 비용","광고비 ÷ 관심을 보여 준 사람 수"],
+    ["data","aov","평균 주문 금액(AOV)","Average Order Value","사람들이 한 번 주문할 때 평균 얼마를 쓰는지 알려 주는 숫자예요. 같은 손님이 또 주문하면 새 주문으로 세어요.","레몬에이드를 한 잔에 1,000원에 팔아요. 첫 손님은 한 잔, 두 번째 손님은 세 잔을 한꺼번에 주문했어요.\n판 돈 4,000원 ÷ 주문 2건 = 한 주문에 평균 2,000원.\n두 번째 손님이 세 잔을 한꺼번에 샀으니 한 건으로 세어요. 묶음 메뉴를 내고 이 숫자가 달라졌는지 볼 수 있어요.","AOV 평균 주문 금액 주문당 매출 객단가","전체 주문 매출 ÷ 주문 건수"],
+    ["data","ltv","고객 생애 가치(LTV)","Lifetime Value (Revenue-Based)","한 손님이 앞으로도 찾아와 물건을 사며 가게에 가져다줄 매출을, 손님으로 지내는 기간 전체에 걸쳐 어림한 숫자예요.","우리 가게는 축제마다 열려요. 한 손님이 한 번 올 때 평균 2,000원어치를 사고 앞으로도 와서 모두 세 번 주문할 거라고 어림했어요.\n한 주문 2,000원 × 예상 주문 3번 = 손님 한 명의 예상 매출 6,000원.\n여러 번 찾아오면 한 손님에게서 얻는 매출도 커져요. 앞으로의 주문을 바탕으로 어림한 숫자예요.","LTV CLV 고객 생애 가치 평생 가치 매출 기준","평균 주문 금액 × 손님 한 명의 예상 전체 주문 횟수"]
+  ]</script>
+  <script id="dictionary-code">
+    const topics = new Map([
+      ["basics",     { name: "기본 개념", icon: "🍋", accent: "#ffd864", tint: "#fff2c5" }],
+      ["search",     { name: "검색", icon: "🔎", accent: "#b9e3d3", tint: "#e0f4eb" }],
+      ["content",    { name: "콘텐츠", icon: "✏️", accent: "#f9c5d7", tint: "#fbe7ef" }],
+      ["ads",        { name: "광고", icon: "📣", accent: "#f8ba94", tint: "#feebdb" }],
+      ["data",       { name: "숫자와 분석", icon: "📊", accent: "#c8d8ff", tint: "#e9efff" }],
+      ["conversion", { name: "행동과 개선", icon: "🎯", accent: "#dbc9f6", tint: "#f0e8fc" }],
+      ["retention",  { name: "고객 관계", icon: "💌", accent: "#f7c3b7", tint: "#fae8e4" }]
+    ]);
+
+    const glossary = JSON.parse(document.getElementById("glossary-data").textContent);
+    const terms = glossary.map(([topic, id, title, english, definition, example, aliases, formula]) => ({
+      topic, id, title, english, definition, example, aliases, formula
+    }));
+    const termsById = new Map(terms.map(term => [term.id, term]));
+    const coreIds = ["cpc", "ctr", "cvr", "cpa", "roas", "cpm", "impressions", "reach", "cac", "cpl", "aov", "ltv", "frequency", "conversion", "roi", "kpi"];
+    const coreTerms = coreIds.map(id => termsById.get(id)).filter(Boolean);
+    const orderedTerms = [...coreTerms, ...terms.filter(term => !coreIds.includes(term.id))];
+    const pageSize = 12;
+    let activeTopic = "core";
+    let showingSuggestedTopic = true;
+    let shown = 0;
+    let matches = [];
+
+    const search = document.getElementById("search");
+    const clear = document.getElementById("clear");
+    const filters = document.getElementById("filters");
+    const cards = document.getElementById("cards");
+    const results = document.getElementById("results-meta");
+    const empty = document.getElementById("empty");
+    const more = document.getElementById("more");
+    const moreRow = document.getElementById("more-row");
+    const guide = document.getElementById("guide");
+    const guideList = document.getElementById("guide-list");
+    const filterButtons = new Map();
+
+    function element(tag, className, value) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value) node.textContent = value;
+      return node;
+    }
+
+    function selectTopic(topic) {
+      activeTopic = topic;
+      for (const [key, button] of filterButtons) {
+        button.setAttribute("aria-pressed", String(key === activeTopic));
+      }
+    }
+
+    for (const [id, name] of [["core", "실무 핵심 지표"], ["all", "전체"], ...Array.from(topics, ([key, topic]) => [key, topic.name])]) {
+      const button = element("button", "filter", name);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        showingSuggestedTopic = false;
+        selectTopic(id);
+        renderResults();
+      });
+      filterButtons.set(id, button);
+      filters.append(button);
+    }
+
+    function normalize(value) {
+      return value.normalize("NFKC").toLocaleLowerCase("ko").replace(/[\s·/.()\-]+/gu, "");
+    }
+
+    function score(term, words) {
+      const title = normalize(term.title);
+      const primary = [title, normalize(term.english), normalize(term.aliases)];
+      const secondary = normalize(term.definition + term.example + term.formula);
+      let rank = 0;
+      for (const word of words) {
+        if (title === word) rank += 5;
+        else if (primary.some(field => field.includes(word))) rank += 2;
+        else if (!secondary.includes(word)) return -1;
+      }
+      return rank;
+    }
+
+    function addLabeledText(parent, className, label, value) {
+      const paragraph = element("p", className);
+      paragraph.append(element("strong", "", label), document.createTextNode(value));
+      parent.append(paragraph);
+    }
+
+    function addExample(card, example) {
+      const steps = example.split("\n");
+      if (steps.length !== 3) {
+        addLabeledText(card, "example", "예시", example);
+        return;
+      }
+      const panel = element("div", "example worked-example");
+      panel.append(element("strong", "", "레몬에이드 가게 예시"));
+      ["상황", "계산", "뜻"].forEach((label, index) => {
+        addLabeledText(panel, "example-step", label, steps[index]);
+      });
+      card.append(panel);
+    }
+
+    function createCard(term) {
+      const topic = topics.get(term.topic);
+      const card = element("article", "card");
+      card.id = "term-" + term.id;
+      card.tabIndex = -1;
+      card.style.setProperty("--accent", topic.accent);
+      card.style.setProperty("--tint", topic.tint);
+
+      const top = element("div", "card-top");
+      const icon = element("span", "card-icon", topic.icon);
+      icon.setAttribute("aria-hidden", "true");
+      top.append(icon, element("span", "tag", topic.name));
+      const title = element("h3", "", term.title);
+      title.id = "title-" + term.id;
+      card.setAttribute("aria-labelledby", title.id);
+      const english = element("p", "english", term.english);
+      english.lang = "en";
+      card.append(top, title, english, element("p", "definition", term.definition));
+      addExample(card, term.example);
+      if (term.formula) addLabeledText(card, "formula", "계산법", term.formula);
+      return card;
+    }
+
+    function appendCards(amount) {
+      const newCards = matches.slice(shown, shown + amount).map(createCard);
+      cards.append(...newCards);
+      shown += newCards.length;
+      return newCards[0];
+    }
+
+    function updateStatus() {
+      clear.hidden = search.value.length === 0;
+      empty.hidden = matches.length > 0;
+      moreRow.hidden = shown >= matches.length;
+      results.textContent = matches.length === 0 ? "용어 0개" : "용어 " + matches.length + "개" +
+        (shown < matches.length ? " · " + shown + "개 표시 중" : "");
+    }
+
+    function renderResults(focusId) {
+      const query = search.value.trim();
+      const phrase = normalize(query);
+      const words = [...new Set(query.split(/\s+/u).map(normalize).filter(Boolean))];
+      const candidates = activeTopic === "core" ? coreTerms : orderedTerms.filter(term =>
+        activeTopic === "all" || term.topic === activeTopic
+      );
+
+      matches = phrase ? candidates
+        .map(term => ({ term, rank: Math.max(score(term, [phrase]), score(term, words)) }))
+        .filter(match => match.rank >= 0)
+        .sort((a, b) => b.rank - a.rank)
+        .map(match => match.term) : candidates;
+
+      cards.replaceChildren();
+      shown = 0;
+      const focusIndex = matches.findIndex(term => term.id === focusId);
+      appendCards(Math.max(pageSize, Math.ceil((focusIndex + 1) / pageSize) * pageSize));
+      updateStatus();
+      if (focusIndex >= 0) {
+        const card = document.getElementById("term-" + focusId);
+        card.focus({ preventScroll: true });
+        card.scrollIntoView({ block: "start" });
+      }
+    }
+
+    search.addEventListener("input", () => {
+      if (showingSuggestedTopic && search.value.trim()) {
+        showingSuggestedTopic = false;
+        selectTopic("all");
+      }
+      renderResults();
+    });
+    clear.addEventListener("click", () => {
+      search.value = "";
+      renderResults();
+      search.focus();
+    });
+    document.getElementById("reset").addEventListener("click", () => {
+      search.value = "";
+      selectTopic("all");
+      renderResults();
+      search.focus();
+    });
+    more.addEventListener("click", () => {
+      const next = appendCards(pageSize);
+      updateStatus();
+      if (next) {
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "start" });
+      }
+    });
+
+    const guideTerms = ["impressions", "ctr", "cpc", "cvr", "cpa", "roas"];
+    guideTerms.forEach((id, index) => {
+      const term = termsById.get(id);
+      if (!term) return;
+      const item = element("li");
+      const button = element("button");
+      button.type = "button";
+      button.append(element("span", "step", String(index + 1)), document.createTextNode(term.title));
+      button.addEventListener("click", () => {
+        guide.close();
+        showingSuggestedTopic = false;
+        search.value = "";
+        selectTopic("core");
+        renderResults(id);
+      });
+      item.append(button);
+      guideList.append(item);
+    });
+    document.getElementById("open-guide").addEventListener("click", () => guide.showModal());
+    selectTopic("core");
+    renderResults();
+  </script>
+  <script id="fact-check-code">
+    (() => {
+      const sources = {
+        ama: ["미국마케팅협회 · 마케팅 정의", "https://www.ama.org/the-definition-of-marketing-what-is-marketing/"],
+        brand: ["미국마케팅협회 · 브랜드와 브랜딩", "https://www.ama.org/topics/brand-and-branding/"],
+        plan: ["OpenStax · 타깃과 페르소나", "https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan"],
+        position: ["OpenStax · 포지셔닝과 고객 혜택", "https://openstax.org/books/principles-marketing/pages/5-6-product-positioning"],
+        campaign: ["OpenStax · 통합 마케팅 계획", "https://openstax.org/books/principles-marketing/pages/13-4-steps-in-the-imc-planning-process"],
+        digital: ["OpenStax · 디지털 마케팅 용어", "https://openstax.org/books/principles-marketing/pages/16-key-terms"],
+        social: ["OpenStax · 소셜 미디어 마케팅", "https://openstax.org/books/principles-marketing/pages/16-2-social-media-and-mobile-marketing"],
+        journey: ["Mailchimp · 고객 여정", "https://mailchimp.com/resources/ecommerce-customer-journey/"],
+        funnel: ["Mailchimp · 마케팅 퍼널", "https://mailchimp.com/resources/marketing-funnel/"],
+        channel: ["Shopify · 마케팅 채널", "https://www.shopify.com/blog/marketing-channels"],
+        keyword: ["Google Ads · 키워드", "https://support.google.com/google-ads/answer/6323"],
+        intent: ["Jansen 외 · 검색 의도 연구", "https://www.sciencedirect.com/science/article/pii/S030645730700163X"],
+        seo: ["Google Search Central · SEO 기본", "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"],
+        titles: ["Google Search Central · 검색 결과의 제목 링크", "https://developers.google.com/search/docs/appearance/title-link"],
+        sem: ["Google Ads · SEM의 과거와 현재 용례", "https://business.google.com/uk/resources/articles/search-engine-marketing/"],
+        search: ["Google Search Central · 검색의 작동 방식", "https://developers.google.com/search/docs/fundamentals/how-search-works"],
+        links: ["Google Search Central · 링크", "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"],
+        snippet: ["Google Search Central · 메타 설명", "https://developers.google.com/search/docs/appearance/snippet"],
+        longtail: ["Ahrefs · 자체 검색 데이터로 본 롱테일 키워드", "https://ahrefs.com/blog/long-tail-keywords/"],
+        mailchimp: ["Mailchimp · 마케팅 용어집", "https://mailchimp.com/marketing-glossary/"],
+        alt: ["W3C WAI · 이미지 대체 텍스트", "https://www.w3.org/WAI/tutorials/images/decision-tree/"],
+        crm: ["OpenStax · 고객 관계 관리", "https://openstax.org/books/principles-marketing/pages/1-6-customer-relationship-management-crm"],
+        email: ["Mailchimp · 이메일 마케팅", "https://mailchimp.com/marketing-glossary/email-marketing/"],
+        optin: ["Mailchimp · 구독 동의", "https://mailchimp.com/resources/opt-in-list/"],
+        media: ["Shopify · 유료·보유·획득 미디어", "https://www.shopify.com/blog/paid-owned-and-earned-media"],
+        adCampaign: ["Google Ads · 검색 캠페인 만들기", "https://support.google.com/google-ads/answer/9510373"],
+        display: ["Google Ads · 디스플레이 광고", "https://support.google.com/google-ads/answer/2404190"],
+        native: ["미국 FTC · 네이티브 광고의 형식과 표시", "https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses"],
+        targeting: ["Google Ads · 광고 타기팅", "https://support.google.com/google-ads/answer/1704368"],
+        audience: ["Google Ads · 잠재고객 세그먼트", "https://support.google.com/google-ads/answer/2497941"],
+        budget: ["Google Ads · 입찰과 예산", "https://support.google.com/google-ads/answer/2375454"],
+        cpc: ["Google Ads · 평균 CPC", "https://support.google.com/google-ads/answer/14074"],
+        cpm: ["Google Ads · CPM", "https://support.google.com/google-ads/answer/6310"],
+        cpa: ["Google Ads · 평균 CPA", "https://support.google.com/google-ads/answer/6396841"],
+        impressions: ["Google Ads · 노출", "https://support.google.com/google-ads/answer/6320"],
+        viewable: ["Google Ads · 측정된 노출과 조회 가능 노출", "https://support.google.com/google-ads/answer/7029393"],
+        reach: ["Google Ads · 순 도달과 노출 빈도", "https://support.google.com/google-ads/answer/2472714"],
+        click: ["Google Ads · 클릭", "https://support.google.com/google-ads/answer/31799"],
+        ctr: ["Google Ads · CTR", "https://support.google.com/google-ads/answer/2615875"],
+        traffic: ["Google Analytics · 트래픽 획득 보고서", "https://support.google.com/analytics/answer/12923437"],
+        session: ["Google Analytics · 세션", "https://support.google.com/analytics/answer/9191807"],
+        analytics: ["Google Analytics · 측정기준 및 측정항목", "https://support.google.com/analytics/table/13948007"],
+        users: ["Google Analytics · 사용자 측정항목", "https://support.google.com/analytics/answer/12253918"],
+        utm: ["Google Analytics · 캠페인 URL 매개변수", "https://support.google.com/analytics/answer/10917952"],
+        attribution: ["Google Analytics · 기여 분석 모델", "https://support.google.com/analytics/answer/10596866"],
+        attributionModels: ["Search Ads 360 · 기본 기여 모델", "https://support.google.com/sa360/answer/13660945"],
+        roas: ["Google Ads · ROAS와 전환 가치", "https://support.google.com/google-ads/answer/6268637"],
+        roi: ["Google Ads · 투자 수익률", "https://support.google.com/google-ads/answer/1722066"],
+        landing: ["Google Analytics · 방문 페이지", "https://support.google.com/analytics/answer/12931766"],
+        conversion: ["Google Ads · 전환 액션", "https://support.google.com/google-ads/answer/6365"],
+        cvr: ["Google Ads · 전환율", "https://support.google.com/google-ads/answer/2684489"],
+        conversionRate: ["Optimizely · 전환율", "https://www.optimizely.com/optimization-glossary/conversion-rate"],
+        touchpoint: ["Mailchimp · 고객 접점", "https://mailchimp.com/resources/customer-touch-points-explained/"],
+        test: ["Optimizely · A/B 테스트", "https://www.optimizely.com/optimization-glossary/ab-testing"],
+        cro: ["Optimizely · 전환율 개선", "https://www.optimizely.com/optimization-glossary/conversion-rate-optimization"],
+        cart: ["Shopify · 장바구니 이탈", "https://www.shopify.com/blog/shopping-cart-abandonment"],
+        heatmap: ["Contentsquare · 히트맵 유형", "https://support.contentsquare.com/hc/en-us/articles/37271834111633-Types-of-Heatmaps"],
+        commerce: ["Shopify · 전자상거래 지표", "https://www.shopify.com/ca/blog/basic-ecommerce-metrics"],
+        cac: ["Shopify · CAC 계산", "https://www.shopify.com/blog/how-to-calculate-cac"],
+        cpl: ["Mailchimp · CPL 계산", "https://mailchimp.com/resources/cost-per-lead/"],
+        aov: ["Shopify · AOV 계산", "https://www.shopify.com/blog/average-order-value"],
+        ltv: ["Shopify · 고객 생애 가치 계산", "https://www.shopify.com/tools/customer-lifetime-value-calculator"]
+      };
+
+      const definitions = {
+        marketing: ["ama", "고객의 관심을 조사하고 제품을 만드는 활동이 포함돼요. 제품이나 서비스를 전달하고 교환하는 활동도 마케팅에 들어가요."],
+        "digital-marketing": ["digital", "인터넷에서 알리는 것은 대표적인 활동이에요. 온라인 마케팅에는 고객을 유치하고 관계를 유지하는 활동도 들어가요."],
+        brand: ["brand"],
+        branding: ["brand"],
+        "target-audience": ["plan"],
+        persona: ["plan"],
+        positioning: ["position"],
+        "value-proposition": ["position"],
+        campaign: ["campaign"],
+        "customer-journey": ["journey", "재방문은 가능한 단계예요. 고객은 중간에 떠나거나 순서를 건너뛸 수도 있어요."],
+        funnel: ["funnel"],
+        channel: ["channel"],
+        keyword: ["keyword"],
+        "search-intent": ["intent"],
+        seo: ["seo", "제목과 글을 다듬는 것도 SEO예요. 사이트 구조, 내부 링크, 검색 엔진의 접근성도 다뤄요."],
+        sem: ["sem"],
+        serp: ["search"],
+        "organic-search": ["search"],
+        "paid-search": ["digital"],
+        crawling: ["search"],
+        indexing: ["search"],
+        backlink: ["links"],
+        "meta-description": ["snippet", "검색 결과에 쓰일 수 있어요. 한두 문장은 작성 예시이며 고정된 길이 규칙은 없어요."],
+        "long-tail-keyword": ["longtail", "핵심 기준은 검색량이 적다는 점이에요. 더 구체적인 말인 경우가 많지만 검색량이 적은 짧은 검색어도 있어요."],
+        content: ["ama", "온라인에서 읽거나 보고 듣는 자료는 콘텐츠예요. 인쇄물처럼 인터넷 밖의 콘텐츠도 있어요."],
+        "content-marketing": ["ama"],
+        copywriting: ["mailchimp"],
+        "social-media-marketing": ["social"],
+        hashtag: ["social"],
+        ugc: ["digital", "후기와 사진은 UGC가 될 수 있어요. 구매자 외에도 이용자나 팬이 콘텐츠를 만들 수 있어요."],
+        "influencer-marketing": ["ama"],
+        "viral-marketing": ["digital"],
+        "editorial-calendar": ["mailchimp"],
+        "alt-text": ["alt", "정보가 있는 사진에는 핵심 내용을 써요. 버튼 이미지는 기능을 설명하고, 장식용 이미지는 빈 대체 텍스트를 써요."],
+        crm: ["crm", "주문과 문의를 관리하는 건 CRM의 일부예요. 잠재 고객 유치와 고객 관계 유지에 관한 전략과 도구도 포함돼요."],
+        "email-marketing": ["email", "동의한 사람에게 소식을 알리는 건 대표적인 방식이에요. 구매 혜택, 고객 관계 관리, 재구매 유도 등에도 쓰여요."],
+        newsletter: ["email"],
+        segmentation: ["plan"],
+        personalization: ["mailchimp"],
+        onboarding: ["mailchimp"],
+        "repeat-purchase": ["commerce"],
+        "customer-retention": ["crm"],
+        churn: ["commerce"],
+        "loyalty-program": ["crm"],
+        referral: ["channel"],
+        "opt-in": ["optin"],
+        "paid-media": ["media", "돈을 내는 매체에는 유료 광고와 협찬 등이 있어요. 도달 확대 외에 판매나 잠재 고객 확보 같은 목표에도 쓰여요."],
+        "ad-campaign": ["adCampaign", "같은 목표로 여러 광고를 운영할 수 있어요. 광고가 하나여도 캠페인을 운영할 수 있어요."],
+        "ad-creative": ["mailchimp"],
+        "display-ad": ["display", "배너는 디스플레이 광고 형식 중 하나예요. 디스플레이 광고에는 문구, 이미지, 영상이 조합된 형식도 있어요."],
+        "social-ad": ["social"],
+        "native-ad": ["native", "주변 콘텐츠의 형식과 어울리는 광고예요. 광고 표시는 구분을 돕지만 배치나 형태에 따라 표시가 필요한지는 달라질 수 있어요."],
+        "ad-targeting": ["targeting", "사람이나 잠재고객을 고를 수 있어요. 페이지 주제와 게시 위치 같은 기준도 써요."],
+        remarketing: ["audience"],
+        "ad-budget": ["budget", "예산은 지출 계획이에요. 예를 들어 Google Ads의 평균 일일 예산은 특정 날짜의 지출액과 다를 수 있어요."],
+        "ad-bid": ["budget", "수동 입찰에서는 최대 금액을 정할 수 있어요. 자동 입찰에서는 설정한 목표에 따라 시스템이 입찰가를 정해요."],
+        cpc: ["cpc"],
+        cpm: ["cpm"],
+        cpa: ["cpa", "행동당 비용은 정의와 일치해요. Acquisition을 신규 고객 획득으로 쓰는 경우에는 획득 고객을 따로 세어야 해요."],
+        impressions: ["impressions", "노출은 광고가 게재된 횟수예요. 화면에서 실제로 볼 수 있었는지는 조회 가능 노출로 따로 측정할 수 있어요."],
+        reach: ["reach", "순 도달의 핵심은 중복을 제거하는 거예요. 광고 플랫폼은 여러 기기에서 본 사람이 같은 사람인지 추정하기도 해요."],
+        frequency: ["reach"],
+        click: ["click"],
+        ctr: ["ctr"],
+        traffic: ["traffic"],
+        session: ["session"],
+        pageview: ["analytics"],
+        "unique-visitors": ["users"],
+        event: ["analytics"],
+        kpi: ["campaign"],
+        utm: ["utm"],
+        attribution: ["attribution", "기여 분석은 정한 규칙으로 접점에 점수를 나눠요. 이 점수가 각 접점이 실제로 늘린 주문 수를 입증하지는 않아요."],
+        roas: ["roas", "소매 판매에서는 광고에 귀속된 매출을 광고비와 비교해요. 전환 가치를 매출 외의 기준으로 설정하는 플랫폼도 있어요."],
+        roi: ["roi"],
+        "landing-page": ["landing"],
+        cta: ["mailchimp"],
+        conversion: ["conversion"],
+        cvr: ["cvr"],
+        "micro-conversion": ["conversionRate", "메뉴 저장은 작은 전환으로 정할 수 있어요. 구매로 가는 필수 단계일 필요는 없어요."],
+        lead: ["cpl"],
+        touchpoint: ["touchpoint"],
+        "ab-test": ["test"],
+        cro: ["cro"],
+        "cart-abandonment": ["cart"],
+        "social-proof": ["conversionRate"],
+        heatmap: ["heatmap", "클릭이나 스크롤 같은 기록을 색으로 보여 줘요. 일반적인 클릭·스크롤 히트맵은 사람들이 시선을 둔 곳을 직접 측정하지 않아요."],
+        cac: ["cac"],
+        cpl: ["cpl"],
+        aov: ["aov"],
+        ltv: ["ltv"]
+      };
+
+      const exampleChecks = {
+        campaign: ["예약 22건은 목표 20건보다 2건 많아요."],
+        funnel: ["안내 글에서 메뉴로 70명, 메뉴에서 예약으로 20명 줄었어요."],
+        channel: ["누리집 링크로 들어온 횟수가 더 많아요. 다음에도 같을지는 게시 횟수와 각 채널에서 본 사람 수를 함께 비교해 볼 수 있어요."],
+        keyword: ["실제 검색에 쓰는 말을 제목에 넣으면 내용을 이해하기 쉬워져요. 제목 변경만으로 노출이나 순위가 오르는지는 별도 확인이 필요해요.", "titles"],
+        seo: ["구체적인 제목과 지도는 정보를 찾는 데 도움이 될 수 있어요. 주간 방문이 늘었다는 비교만으로 제목 수정이 원인이라고 판단하기 어려워요.", "titles"],
+        "paid-search": ["12명 중 3명이 예약했으므로 이 예의 예약 비율은 25%예요."],
+        indexing: ["색인에 들어가면 검색 결과에 나올 수 있어요. 특정 검색의 결과에 나올지는 관련성 등에 따라 달라져요."],
+        "long-tail-keyword": ["가상의 검색 횟수가 적다는 조건에서는 롱테일의 예가 돼요."],
+        "ad-creative": ["같은 50회 노출에서 클릭률은 사진 16%, 그림 6%예요. 클릭 후 메뉴가 실제로 열린 횟수는 페이지 조회로 확인해요."],
+        "ad-targeting": ["20명 중 6명이 열었으므로 메뉴를 연 비율은 30%예요."],
+        remarketing: ["20명 중 3명이 예약했으므로 15%예요. 재노출 효과를 따로 보려면 비슷한 사람들 중 광고를 보이지 않은 집단과 비교해요."],
+        cpc: ["10,000원으로 100회와 200회 클릭을 얻었으므로, 클릭당 비용은 각각 100원과 50원이에요."],
+        cpm: ["광고 A는 1,000회당 5,000원, B는 4,000원이에요."],
+        cpa: ["10,000원으로 주문 10건과 5건을 얻었으므로, 주문당 비용은 각각 1,000원과 2,000원이에요."],
+        impressions: ["예에 주어진 3회와 1회를 합하면 4회예요. 이 예에서는 광고가 화면에 뜰 때마다 세었어요.", "viewable"],
+        reach: ["광고를 본 가상의 인물이 두 명이므로 도달은 2명이에요."],
+        frequency: ["2,000회를 1,250명으로 나누면 1.6회예요."],
+        ctr: ["100 ÷ 2,000은 5%, 200 ÷ 2,500은 8%예요."],
+        pageview: ["각 열기가 한 번씩 기록됐다면 조회 수는 2회예요."],
+        event: ["이벤트 25회는 기록 25건이에요. 한 사람이 여러 번 남길 수도 있어요."],
+        kpi: ["목표 30건에서 24건을 빼면 6건이 남아요."],
+        attribution: ["마지막 클릭 규칙에서 메일에 1건을 줄 수 있어요. 광고를 본 접점에 점수를 주려면 그 노출을 기록하고 해당 접점을 인정하는 모델이 필요해요.", "attributionModels"],
+        roas: ["광고 A는 300%, B는 150%예요. 이익은 광고비와 재료비 등 관련 비용까지 반영해야 알 수 있어요."],
+        roi: ["총비용 4,000원, 이익 2,000원이므로 ROI는 50%예요."],
+        conversion: ["이 예에서 주문 10건은 전환 10건이에요. 메뉴를 보기만 했다면 페이지 조회로 셀 수 있고, 광고 클릭은 실제 클릭이 기록된 경우에 세어요.", "click", "partial"],
+        cvr: ["10 ÷ 100은 10%, 5 ÷ 200은 2.5%예요."],
+        "ab-test": ["표본에서 예약률은 12%와 8%예요. 이 차이만으로 다음번에도 노란 버튼이 앞선다고 단정할 수 없어요."],
+        cro: ["예약은 4건에서 7건으로 3건 늘었어요. 바꾼 뒤의 방문 횟수가 주어져야 전환율도 비교할 수 있고, 버튼 위치의 효과를 보려면 다른 조건을 통제해야 해요.", "test", "partial"],
+        "cart-abandonment": ["예시에서 예약을 끝내지 않은 사람은 4명이에요."],
+        cac: ["획득에 쓴 4,000원을 새 고객 4명으로 나누면 1,000원이에요."],
+        cpl: ["이 광고가 만든 리드 10건에 2,000원을 썼으므로 리드당 200원이에요."],
+        aov: ["4,000원 ÷ 주문 2건은 2,000원이에요. 세 잔을 한꺼번에 산 건 주문 1건이에요."],
+        ltv: ["예상 평균 2,000원으로 3번 주문하면 손님 한 명의 예상 매출은 6,000원이에요."]
+      };
+
+      const formulaChecks = {
+        cpa: ["같은 광고에서 집계한 전환과 광고비를 사용해요."],
+        cvr: ["전환율의 분모는 목적에 맞춰 정해요. Google Ads의 경우 추적 가능한 광고 상호작용을 기준으로 해요."],
+        roas: ["매출을 전환 가치로 정의한 경우의 공식이에요. 예시의 3배와 300%는 같은 값이에요."],
+        roi: ["예와 같이 모든 관련 비용을 투자비로 반영하면 분자는 이익이에요."],
+        cac: ["광고비 외에 새 고객을 얻는 데 들인 관련 비용을 포함해요."],
+        cpl: ["광고 캠페인의 CPL에는 적용할 수 있어요. 전체 마케팅의 CPL을 계산할 때는 해당 채널들의 비용과 리드를 합산해요.", "partial"],
+        aov: ["매출과 주문 건수에 같은 집계 기간을 써요."],
+        ltv: ["매출 기준의 단순 추정식이에요. 이익을 추정하려면 마진을 반영해요."]
+      };
+
+      const spendingClaims = {
+        cpc: ["클릭을 모으는 데는 B가 더 적은 돈이 들었어요.", "총광고비로 읽으면 두 광고 모두 10,000원이므로 틀려요. B가 낮은 수치는 클릭당 비용이에요."],
+        cpa: ["주문을 모으려면 A가 더 적은 돈이 들었어요.", "총광고비로 읽으면 두 광고 모두 10,000원이므로 틀려요. A가 낮은 수치는 주문당 비용이에요."]
+      };
+
+      const verdicts = { true: "사실", partial: "부분사실", false: "거짓" };
+      const rows = [];
+      for (const term of terms) {
+        const [source, definitionNote] = definitions[term.id];
+        rows.push([term.title, "설명", term.definition, definitionNote ? "partial" : "true", definitionNote, source]);
+        if (term.formula) {
+          const [note, verdict = "true"] = formulaChecks[term.id] || [];
+          rows.push([term.title, "계산식", term.formula, verdict, note, source]);
+        }
+
+        const [exampleNote, exampleSource = source, exampleVerdict = "true"] = exampleChecks[term.id] || [];
+        const spending = spendingClaims[term.id];
+        const example = spending ? term.example.replace(spending[0], "").trim() : term.example;
+        rows.push([term.title, "가상 예시", example, exampleVerdict, exampleNote, exampleSource]);
+        if (spending) {
+          rows.push([term.title, "예시의 총광고비 표현", spending[0], "false", spending[1], source]);
+        }
+      }
+
+      const tableBody = document.getElementById("fact-rows");
+      const filterGroup = document.getElementById("fact-filters");
+      const countLabel = document.getElementById("fact-results");
+      const counts = { true: 0, partial: 0, false: 0 };
+      const renderedRows = rows.map(([title, kind, claim, verdict, note, source]) => {
+        const row = element("tr");
+        row.dataset.verdict = verdict;
+        const detailsCell = element("td");
+        const details = element("div", "fact-details");
+        const description = element("div");
+        const heading = element("span", "fact-term", title);
+        heading.append(element("span", "fact-kind", kind));
+        description.append(heading, element("p", "fact-claim", claim));
+        const evidence = element("div", "fact-evidence");
+        if (note) evidence.append(element("p", "", note));
+        const [sourceName, sourceUrl] = sources[source];
+        const link = element("a", "fact-source", sourceName);
+        link.href = sourceUrl;
+        evidence.append(link);
+        details.append(description, evidence);
+        detailsCell.append(details);
+
+        const verdictCell = element("td", "fact-verdict");
+        const badge = element("span", "fact-badge", verdicts[verdict]);
+        badge.dataset.verdict = verdict;
+        verdictCell.append(badge);
+        row.append(detailsCell, verdictCell);
+        counts[verdict]++;
+        return row;
+      });
+      tableBody.append(...renderedRows);
+
+      const filterOptions = [["all", "전체", rows.length], ...Object.entries(verdicts).map(([id, label]) => [id, label, counts[id]])];
+      for (const [id, label, count] of filterOptions) {
+        const button = element("button", "filter", label + " " + count);
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(id === "all"));
+        button.addEventListener("click", () => {
+          for (const option of filterGroup.children) {
+            option.setAttribute("aria-pressed", String(option === button));
+          }
+          for (const row of renderedRows) {
+            row.hidden = id !== "all" && row.dataset.verdict !== id;
+          }
+          countLabel.textContent = label + " " + count + "개 표시 중";
+        });
+        filterGroup.append(button);
+      }
+      countLabel.textContent = "전체 " + rows.length + "개 표시 중";
+    })();
+  </script>
+  <script id="illustration-code">
+    (() => {
+      const canvas = document.getElementById("mascot");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const ink = "#1d2239";
+      ctx.scale(2, 2);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+
+      function shape(points, fill, line = ink, width = 3.5) {
+        const outline = new Path2D(points);
+        if (fill) {
+          ctx.fillStyle = fill;
+          ctx.fill(outline);
+        }
+        if (line) {
+          ctx.strokeStyle = line;
+          ctx.lineWidth = width;
+          ctx.stroke(outline);
+        }
+      }
+
+      function oval(x, y, rx, ry, rotation, fill, line = null, width = 3.5) {
+        ctx.beginPath();
+        ctx.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (line) {
+          ctx.lineWidth = width;
+          ctx.strokeStyle = line;
+          ctx.stroke();
+        }
+      }
+
+      function spark(x, y, radius, fill) {
+        const shoulder = radius * 0.28;
+        shape(`M ${x} ${y - radius} Q ${x + shoulder} ${y - shoulder} ${x + radius} ${y}
+          Q ${x + shoulder} ${y + shoulder} ${x} ${y + radius}
+          Q ${x - shoulder} ${y + shoulder} ${x - radius} ${y}
+          Q ${x - shoulder} ${y - shoulder} ${x} ${y - radius} Z`, fill, ink, 2.5);
+      }
+
+      // Comic burst and floating stickers.
+      const burst = "M 68 213 L 105 192 L 77 164 L 132 151 L 116 99 L 170 113 L 180 52 L 217 89 L 253 38 L 275 81 L 324 47 L 335 90 L 387 70 L 378 126 L 438 123 L 411 164 L 463 185 L 431 218 L 462 250 L 409 261 L 428 307 L 372 301 L 367 342 L 322 326 L 287 354 L 262 325 L 215 350 L 196 316 L 146 333 L 148 294 L 94 297 L 115 248 L 69 242 L 92 227 Z";
+      ctx.save();
+      ctx.translate(6, 7);
+      shape(burst, "#2a2a45", null);
+      ctx.restore();
+      shape(burst, "#ffe473", ink, 4);
+      shape("M 102 210 L 132 195 M 130 170 L 156 165 M 161 142 L 151 130 M 214 110 L 209 96 M 366 110 L 355 132 M 400 150 L 383 158 M 417 198 L 393 199 M 133 250 L 119 269 M 177 296 L 168 314 M 323 310 L 350 324", null, "#eaa841", 2.6);
+      spark(60, 128, 16, "#fff9e4");
+      spark(441, 106, 12, "#fff9e4");
+      spark(471, 202, 18, "#ffdb65");
+      spark(361, 37, 10, "#fff9e4");
+      spark(99, 313, 9, "#fff9e4");
+      shape("M 84 94 L 78 77 M 72 100 L 60 90 M 481 116 L 494 109 M 486 127 L 502 127 M 465 155 L 477 160", null, ink, 3);
+      oval(112, 81, 4, 4, 0, "#ffbba8", ink, 2);
+      oval(461, 247, 3, 3, 0, "#fff8db", ink, 2);
+      oval(66, 213, 3, 3, 0, "#fff8db", ink, 2);
+
+      ctx.save();
+      ctx.translate(413, 72);
+      ctx.rotate(-0.16);
+      shape("M -37 -11 L 54 -12 L 2 28 L -4 9 Z", "#282844");
+      ctx.translate(-3, -4);
+      shape("M -36 -12 L 54 -12 L 5 26 L -5 9 Z", "#ded1fa");
+      shape("M -5 9 L 54 -12 L 1 15 L 5 26 L -11 20 Z", "#ab9ae6");
+      shape("M -20 -20 L 15 -20", null, "#fff8eb", 2.5);
+      ctx.restore();
+
+      // Lemon shape, stem and cel shading.
+      oval(273, 316, 116, 13, 0, "#e1ac51");
+      const lemon = "M 169 201 C 167 171 184 144 206 126 C 223 112 244 108 259 94 C 273 80 295 77 309 85 C 317 90 319 99 325 104 C 348 117 371 131 380 158 C 391 186 377 215 360 235 C 345 251 325 263 301 271 C 280 279 267 293 250 291 C 240 289 236 280 223 277 C 187 270 170 240 169 201 Z";
+      shape(lemon, "#ffd94f", ink, 5.5);
+      shape("M 173 202 C 181 230 209 249 236 254 C 281 263 351 233 374 190 C 371 220 348 249 301 269 C 277 277 267 291 251 289 C 241 287 237 278 224 275 C 189 268 173 240 173 202 Z", "#f4a83f", null);
+      shape("M 185 171 Q 206 125 249 116", null, "#fff5ad", 7);
+      shape("M 188 184 L 187 189", null, "#fff5ad", 6);
+      shape("M 303 92 Q 302 78 312 68", null, ink, 4.5);
+      shape("M 305 88 C 304 66 330 52 359 53 C 350 77 330 92 305 88 Z", "#78c285", ink, 3.8);
+      shape("M 307 87 Q 330 70 349 61", null, "#365159", 2.5);
+      shape("M 310 84 Q 324 64 345 62", null, "#c5ee9c", 2);
+
+      // Face and little peel freckles.
+      shape("M 222 162 Q 227 155 236 155 M 294 152 Q 303 149 311 155", null, ink, 4);
+      oval(236, 183, 7.5, 12, 0.11, ink);
+      oval(302, 179, 7.5, 12, 0.11, ink);
+      oval(238, 179, 2.2, 3, 0, "#fffdf2");
+      oval(304, 175, 2.2, 3, 0, "#fffdf2");
+      oval(215, 203, 16, 8, -0.15, "#f69a8f");
+      oval(320, 198, 16, 8, -0.15, "#f69a8f");
+      shape("M 255 195 Q 267 200 281 193 Q 278 214 266 212 Q 259 211 255 195 Z", ink, ink, 2);
+      shape("M 260 207 Q 269 201 277 205 Q 271 216 260 207 Z", "#f28b8d", null);
+      oval(344, 147, 2.2, 2.2, 0, "#d78e3d");
+      oval(353, 154, 2.8, 2.8, 0, "#d78e3d");
+      oval(346, 162, 1.7, 1.7, 0, "#d78e3d");
+      oval(204, 225, 2.2, 2.2, 0, "#d78e3d");
+      oval(212, 232, 2.8, 2.8, 0, "#d78e3d");
+
+      // Gloved hands and the open book.
+      shape("M 175 214 Q 151 214 157 250 Q 161 260 172 261 M 370 201 Q 393 200 388 231 Q 386 242 373 248", null, ink, 5);
+      shape("M 156 233 Q 209 215 269 240 Q 305 211 375 220 L 365 286 Q 314 286 279 312 Q 219 292 174 302 Z", "#fff6d9", ink, 3.5);
+      shape("M 161 233 Q 225 229 267 247 Q 322 224 375 222", null, "#dabb8d", 2);
+      shape("M 153 242 Q 216 232 269 251 Q 307 228 380 230 L 370 294 Q 317 295 278 320 Q 228 301 170 308 Z", "#fa795e", ink, 5);
+      shape("M 269 251 L 278 320 Q 317 295 370 294 L 380 230 Q 312 229 269 251 Z", "#ef5b51", ink, 4);
+      shape("M 174 291 Q 227 287 269 303 M 288 304 Q 328 283 363 284 M 173 251 Q 217 246 256 260", null, "#ffb399", 3);
+      shape("M 186 265 Q 213 262 239 268 L 243 284 Q 214 277 192 280 Z", "#ffdf82", ink, 2.4);
+      shape("M 195 271 L 229 275", null, "#ae6841", 2);
+      spark(331, 263, 15, "#ffe778");
+      shape("M 163 249 C 157 242 144 247 146 254 C 140 255 141 263 146 266 C 143 274 151 279 160 276 C 169 275 174 269 169 263 C 175 257 172 251 163 249 Z", "#fff8e7", ink, 3.8);
+      shape("M 147 255 Q 153 253 160 257 M 146 266 Q 152 262 160 267", null, ink, 2);
+      shape("M 376 245 C 382 238 392 240 393 246 C 401 247 403 253 398 259 C 402 269 390 273 380 268 C 373 266 372 259 376 255 C 370 252 371 247 376 245 Z", "#fff8e7", ink, 3.8);
+      shape("M 393 246 Q 386 245 381 249 M 398 259 Q 390 255 385 258", null, ink, 2);
+
+      // Cursor badge and an ice-cold drink beside the mascot.
+      ctx.save();
+      ctx.translate(103, 264);
+      ctx.rotate(-0.21);
+      shape("M -33 -24 H 26 Q 35 -24 35 -15 V 22 Q 35 30 26 30 H -33 Q -41 30 -41 22 V -15 Q -41 -24 -33 -24 Z", "#242442", ink, 2);
+      ctx.translate(-3, -4);
+      shape("M -33 -24 H 26 Q 35 -24 35 -15 V 22 Q 35 30 26 30 H -33 Q -41 30 -41 22 V -15 Q -41 -24 -33 -24 Z", "#c2adf3", ink, 3);
+      shape("M -14 -12 L 17 3 L 5 8 L 13 18 L 7 22 L -1 11 L -9 20 Z", "#fff9e3", ink, 2.6);
+      shape("M -32 -14 L -24 -14 M 21 -10 L 24 -14 M 24 -2 L 28 -2", null, ink, 2);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(422, 294);
+      ctx.rotate(0.12);
+      oval(5, 31, 38, 8, 0, "#899bcb");
+      shape("M -31 -27 L -22 29 Q 0 39 24 28 L 33 -27 Z", "#fff7d4", ink, 3.6);
+      shape("M -27 -8 Q 1 -2 29 -8 L 23 27 Q 1 35 -20 28 Z", "#ffc65e", null);
+      shape("M -24 -14 Q 4 -8 28 -14", null, "#e18b44", 2.5);
+      shape("M -15 -54 L -4 -46 L 9 12", null, ink, 8);
+      shape("M -15 -54 L -4 -46 L 9 12", null, "#f47b8d", 4);
+      oval(0, -27, 35, 9, 0, "#fff8df", ink, 3.7);
+      shape("M -14 -53 L -4 -46 L 0 -26", null, ink, 8);
+      shape("M -14 -53 L -4 -46 L 0 -26", null, "#f47b8d", 4);
+      shape("M -20 -13 L -15 17", null, "#fff9df", 3.2);
+      oval(18, 10, 8, 10, -0.24, "#fff6ce", "#d99139", 1.7);
+      shape("M 13 6 L 23 14 M 17 3 L 19 18", null, "#d99139", 1.2);
+      ctx.restore();
+    })();
+  </script>
+</body>
+</html>
